@@ -1,0 +1,14 @@
+package Board;
+
+public enum MoveType {
+    REGULAR,
+    REGULAR_PROMOTION,
+    DOUBLE,
+    TAKING,
+    TAKING_PROMOTION,
+    EN_PASSANT_LEFT,
+    EN_PASSANT_RIGHT,
+    LONG_CASTLE,
+    SHORT_CASTLE
+}
+
