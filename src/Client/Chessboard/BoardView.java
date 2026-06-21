@@ -12,6 +12,8 @@ import javafx.scene.layout.GridPane;
 import java.io.IOException;
 import java.util.ArrayList;
 
+import javafx.scene.control.Alert;
+
 public class BoardView {
     private boolean myTurn;
     private Colour myTeam;
@@ -48,6 +50,24 @@ public class BoardView {
             highlightTile(vec);
             higlightedTiles.add(tiles[vec.y][vec.x]);
         }
+    }
+
+    public void showGameOver(String reason, String winner) {
+        myTurn = false;
+        resetVisuals();
+
+        String message;
+
+        if (reason.equalsIgnoreCase("CHECKMATE")) {
+            message = "Checkmate. " + winner + " wins.";
+        } else {
+            message = "Draw.";
+        }
+
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setTitle("Game over");
+        alert.setHeaderText(message);
+        alert.show();
     }
 
     public void changeBoard(ArrayList<Vector> coordinates, ArrayList<Piece> pieces){

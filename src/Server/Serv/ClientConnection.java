@@ -112,6 +112,12 @@ public class ClientConnection implements Runnable {
         out.println("INVALID_MOVE");
     }
 
+    public void sendGameOver(String reason, Colour winner) {
+        out.println("GAME_OVER");
+        out.println(reason);
+        out.println(winner.name());
+    }
+
     public Colour getTeam() {
         return team;
     }

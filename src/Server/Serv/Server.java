@@ -20,6 +20,7 @@ public class Server implements Runnable {
     private ClientConnection blackClient;
 
     private boolean running = true;
+    private boolean gameOver = false;
 
     public Server() throws IOException {
         socket = new ServerSocket(PORT);
@@ -78,6 +79,11 @@ public class Server implements Runnable {
     }
 
     public synchronized void handleRequestPossibleMoves(ClientConnection client, Vector position) {
+        if (gameOver) {
+            client.sendPossibleMoves(null);
+            return;
+        }
+
         if (client.getTeam() != manag.getWhoseTurn()) {
             client.sendPossibleMoves(null);
             return;
@@ -95,6 +101,11 @@ public class Server implements Runnable {
     }
 
     public synchronized void handleMove(ClientConnection client, Vector start, Vector end) {
+        if (gameOver) {
+            client.sendInvalidMove();
+            return;
+        }
+
         if (client.getTeam() != manag.getWhoseTurn()) {
             client.sendInvalidMove();
             return;
@@ -122,7 +133,24 @@ public class Server implements Runnable {
         }
 
         manag.makeMove(chosenMove);
+
         broadcastNewBoard();
+
+        System.out.println("After move:");
+        System.out.println("Turn: " + manag.getWhoseTurn());
+        System.out.println("Checkmate: " + manag.isCheckmate());
+        System.out.println("Draw: " + manag.isDraw());
+
+        if (manag.isCheckmate()) {
+            System.out.println("SERVER: checkmate detected");
+            gameOver = true;
+            broadcastGameOver("CHECKMATE", manag.getWinner());
+        } else if (manag.isDraw()) {
+            System.out.println("SERVER: draw detected");
+            gameOver = true;
+            broadcastGameOver("DRAW", Colour.NONE);
+            broadcastGameOver("DRAW", Colour.NONE);
+        }
     }
 
     private synchronized void broadcastNewBoard() {
@@ -132,6 +160,15 @@ public class Server implements Runnable {
 
         if (blackClient != null) {
             blackClient.sendNewBoard(manag);
+        }
+    }
+    private synchronized void broadcastGameOver(String reason, Colour winner) {
+        if (whiteClient != null) {
+            whiteClient.sendGameOver(reason, winner);
+        }
+
+        if (blackClient != null) {
+            blackClient.sendGameOver(reason, winner);
         }
     }
 

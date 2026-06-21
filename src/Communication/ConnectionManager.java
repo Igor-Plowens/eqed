@@ -18,6 +18,7 @@ import java.io.PrintWriter;
 import java.net.Socket;
 import java.util.ArrayList;
 
+import Communication.IncomingMessage.RelayGameOver;
 
 public class ConnectionManager implements Runnable{
     final private Socket socket;
@@ -57,6 +58,13 @@ public class ConnectionManager implements Runnable{
                     Platform.runLater(() -> {
                         board.changeBoard(res.coordinates, res.pieces);
                         board.setWhoseTurn(whoseTurn);
+                    });
+                }
+                else if (line.equalsIgnoreCase("GAME_OVER")) {
+                    RelayGameOver res = parseGameOver();
+
+                    Platform.runLater(() -> {
+                        board.showGameOver(res.reason, res.winner);
                     });
                 }
                 else {
@@ -158,6 +166,15 @@ public class ConnectionManager implements Runnable{
         }
         return new RelayNewBoard(coords, pieces);
     }
+
+    private RelayGameOver parseGameOver() throws IOException {
+        String reason = reader.readLine();
+        String winner = reader.readLine();
+
+        return new RelayGameOver(reason, winner);
+    }
+
+
     private Colour parseAssignedColour() throws IOException {
         return parseColour(reader.readLine());
     }
