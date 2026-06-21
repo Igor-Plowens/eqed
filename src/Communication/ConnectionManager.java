@@ -1,10 +1,10 @@
-package Client.Communication;
+package Communication;
 
 import Client.Chessboard.BoardView;
-import Client.Communication.IncomingMessage.RelayHighlight;
-import Client.Communication.IncomingMessage.RelayNewBoard;
-import Client.Communication.OutgoingMessage.MakeMove;
-import Client.Communication.OutgoingMessage.RequestHighlight;
+import Communication.IncomingMessage.RelayHighlight;
+import Communication.IncomingMessage.RelayNewBoard;
+import Communication.OutgoingMessage.MakeMove;
+import Communication.OutgoingMessage.RequestHighlight;
 import Client.Piece.Colour;
 import Client.Piece.Piece;
 import Client.Piece.PieceType;

@@ -9,10 +9,14 @@ import java.util.Iterator;
 public class BoardManager {
 
     //todo: checkmate and stalemate checking
-    BoardState state = new BoardState();
-    BoardState testing = new BoardState();
+    BoardState state;
+    BoardState testing;
 
-    Colour whoseTurn = Colour.WHITE;
+    Colour whoseTurn;
+
+    public BoardManager(){
+        resetEverything();
+    }
 
     private void resetDoubleMovedCache(Colour col){
         for (int i = 0; i < 8; ++i){
@@ -24,6 +28,12 @@ public class BoardManager {
             }
         }
     }
+    public void resetEverything(){
+        state = new BoardState();
+        testing = new BoardState();
+        whoseTurn = Colour.WHITE;
+    }
+
 
     public Colour getWhoseTurn(){
         return whoseTurn;

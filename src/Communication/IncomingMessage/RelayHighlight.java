@@ -1,6 +1,5 @@
-package Client.Communication.IncomingMessage;
+package Communication.IncomingMessage;
 
-import Client.Chessboard.BoardView;
 import Client.Vector;
 
 import java.util.ArrayList;

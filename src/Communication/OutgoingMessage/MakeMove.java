@@ -1,4 +1,4 @@
-package Client.Communication.OutgoingMessage;
+package Communication.OutgoingMessage;
 
 
 

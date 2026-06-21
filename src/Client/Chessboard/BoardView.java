@@ -1,20 +1,13 @@
 package Client.Chessboard;
 
-import Client.Communication.ConnectionManager;
-import Client.Communication.OutgoingMessage.MakeMove;
-import Client.Communication.OutgoingMessage.RequestHighlight;
+import Communication.ConnectionManager;
+import Communication.OutgoingMessage.MakeMove;
+import Communication.OutgoingMessage.RequestHighlight;
 import Client.Piece.Colour;
 import Client.Piece.Piece;
 import Client.Piece.PieceType;
 import Client.Vector;
-import javafx.application.Platform;
-import javafx.scene.Scene;
-import javafx.scene.image.ImageView;
-import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.GridPane;
-import javafx.scene.layout.StackPane;
-import javafx.scene.paint.Color;
-import javafx.scene.shape.Rectangle;
 
 import java.io.IOException;
 import java.util.ArrayList;

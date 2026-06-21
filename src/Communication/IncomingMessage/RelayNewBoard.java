@@ -1,6 +1,5 @@
-package Client.Communication.IncomingMessage;
+package Communication.IncomingMessage;
 
-import Client.Chessboard.BoardView;
 import Client.Piece.Piece;
 import Client.Vector;
 
