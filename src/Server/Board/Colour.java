@@ -1,4 +1,4 @@
-package Board;
+package Server.Board;
 
 public enum Colour {
     WHITE,

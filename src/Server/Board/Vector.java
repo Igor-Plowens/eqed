@@ -1,4 +1,4 @@
-package Board;
+package Server.Board;
 
 public class Vector {
     public Vector(int x, int y){
@@ -18,6 +18,11 @@ public class Vector {
         x+= arg.x;
         y+= arg.y;
     }
+
+    public Vector copy(){
+        return new Vector(x, y);
+    }
+
 
     public int x;
     public int y;

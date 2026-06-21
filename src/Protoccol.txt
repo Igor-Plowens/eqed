@@ -1,0 +1,43 @@
+Information coming to server:
+
+    Asking for highlight:
+        REQUEST_POSSIBLE_MOVES
+        x
+        y
+
+    Making move:
+        MOVE
+        start x
+        start y
+        end x
+        end y
+
+
+
+Information coming to client:
+    Response to highlight:
+        RELAY_POSSIBLE_MOVES
+        x_dest_1
+        y_dest_1
+        x_dest_2
+        y_dest_2
+        ...
+        STOP
+
+    Move made:
+        UPDATED_BOARD:
+        x1
+        y1
+        ROOK/KNIGHT...PAWN/NONE }
+        COLOUR                  } piece class
+        ...
+        STOP
+
+
+
+
+
+
+
+
+

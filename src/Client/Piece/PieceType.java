@@ -1,10 +1,10 @@
-package Board.Pieces;
+package Client.Piece;
 
 public enum PieceType {
     PAWN,
     ROOK,
     KNIGHT,
     BISHOP,
-    QUEEN,
-    KING
+    KING,
+    QUEEN
 }

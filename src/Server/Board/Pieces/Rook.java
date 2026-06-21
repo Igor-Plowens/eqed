@@ -1,15 +1,15 @@
-package Board.Pieces;
+package Server.Board.Pieces;
 
-import Board.*;
+import Server.Board.*;
 import java.util.ArrayList;
-import java.util.Iterator;
 
 public class Rook extends StrongPiece{
 
     private boolean hasMoved = false;
 
-    public Rook(Colour colour, Vector vec){
-        super(PieceType.ROOK, colour, vec);
+    public Rook(Colour colour){
+        super(PieceType.ROOK, colour);
+        moveVectors = new ArrayList<>();
         givePerpendicularMoves();
     }
 
@@ -17,8 +17,13 @@ public class Rook extends StrongPiece{
         return hasMoved;
     }
 
+    @Override
     public void setHasMoved(){
         hasMoved = true;
     }
 
+    @Override
+    public Piece copy(){
+        return new Rook(colour);
+    }
 }

@@ -1,13 +1,14 @@
-package Board.Pieces;
+package Server.Board.Pieces;
 
-import Board.*;
+import Server.Board.*;
+import Server.Board.Moves.Move;
 
 import java.util.ArrayList;
 
-public class StrongPiece extends Piece {
+public abstract class StrongPiece extends Piece {
 
-    protected StrongPiece(PieceType type, Colour colour, Vector position){
-        super(type, colour, position);
+    protected StrongPiece(PieceType type, Colour colour){
+        super(type, colour);
     }
 
 
@@ -26,18 +27,18 @@ public class StrongPiece extends Piece {
     }
 
     @Override
-    protected ArrayList<Move> potentialMoves(BoardState board){
+    public ArrayList<Move> potentialMoves(BoardState board, Vector position){
         ArrayList<Move> res = new ArrayList<>();
         for (Vector moveVec : moveVectors) {
-            Vector testedPosition = new Vector(position.x, position.y); //todo: factory/copy function
+            Vector testedPosition = position.copy(); //todo: factory/copy function
             testedPosition.addVector(moveVec);
             while (board.verifyCoordinates(testedPosition)) {
                 if (!board.verifyCoordinates(testedPosition)) break;
-                Tile analyzedTile = board.getTileByCoords(testedPosition);
-                if (!analyzedTile.hasPiece()) { //puste pole
-                    res.add(new Move(board.getTileByCoords(position), analyzedTile, MoveType.REGULAR));
-                } else if (analyzedTile.piece.colour != colour) { //wroga figura
-                    res.add(new Move(board.getTileByCoords(position), analyzedTile, MoveType.TAKING));
+                Piece analyzedPiece = board.getPieceByCoords(testedPosition);
+                if (analyzedPiece == null) { //puste pole
+                    res.add(new Move(position.copy(), testedPosition.copy()));
+                } else if (analyzedPiece.colour != colour) { //wroga figura
+                    res.add(new Move(position.copy(), testedPosition.copy()));;
                     break;
                 } else { //sprzymierzona figura
                     break;

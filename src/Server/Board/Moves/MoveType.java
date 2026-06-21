@@ -1,4 +1,4 @@
-package Board;
+package Server.Board.Moves;
 
 public enum MoveType {
     REGULAR,
@@ -6,8 +6,7 @@ public enum MoveType {
     DOUBLE,
     TAKING,
     TAKING_PROMOTION,
-    EN_PASSANT_LEFT,
-    EN_PASSANT_RIGHT,
+    EN_PASSANT,
     LONG_CASTLE,
     SHORT_CASTLE
 }
