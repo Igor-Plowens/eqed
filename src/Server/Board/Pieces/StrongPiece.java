@@ -48,4 +48,15 @@ public abstract class StrongPiece extends Piece {
         }
         return res;
     }
+
+    @Override
+    public ArrayList<Vector> attackedSquares(BoardState state, Vector postion){
+        ArrayList<Move> temp = potentialMoves(state, postion);
+        ArrayList<Vector> res = new ArrayList<>();
+
+        for (Move move: temp){
+            res.add(move.destinationPosition);
+        }
+        return res;
+    }
 }

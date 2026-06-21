@@ -88,7 +88,10 @@ public class Pawn extends WeakPiece{
 
     @Override
     public Piece copy(){
-        return new Pawn(colour);
+        Pawn pwn = new Pawn(colour);
+        pwn.hasMoved = hasMoved;
+        pwn.justDoubleMoved = justDoubleMoved;
+        return pwn;
     }
 
 }

@@ -65,9 +65,9 @@ public class BoardState {
                 Piece analyzedPiece = state[y][x];
                 if (analyzedPiece == null || analyzedPiece.getColour() == testedSide) continue;
 
-                ArrayList<Move> moves = analyzedPiece.potentialMoves(this, new Vector(x, y));
-                for (Move move: moves){
-                    Piece target = getPieceByCoords(move.destinationPosition);
+                ArrayList<Vector> positions = analyzedPiece.attackedSquares(this, new Vector(x, y));
+                for (Vector pos: positions){
+                    Piece target = getPieceByCoords(pos);
                     if (target != null && target.getColour() == testedSide && target.getType() == PieceType.KING){
                         return true;
                     }

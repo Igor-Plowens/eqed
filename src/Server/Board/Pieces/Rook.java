@@ -24,6 +24,8 @@ public class Rook extends StrongPiece{
 
     @Override
     public Piece copy(){
-        return new Rook(colour);
+        Rook rk = new Rook(colour);
+        rk.hasMoved = hasMoved;
+        return rk;
     }
 }

@@ -16,6 +16,7 @@ public abstract class Piece {
     }
 
     public abstract ArrayList<Move> potentialMoves(BoardState state, Vector position);
+    public abstract ArrayList<Vector> attackedSquares(BoardState state, Vector position);
 
     public abstract Piece copy();
 

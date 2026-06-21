@@ -38,6 +38,16 @@ public class King extends WeakPiece {
         return moves;
     }
 
+    @Override
+    public ArrayList<Vector> attackedSquares(BoardState state, Vector position){
+        ArrayList<Move> moves = super.potentialMoves(state, position);
+        ArrayList<Vector> res = new ArrayList<>();
+        for (Move move: moves){
+            res.add(move.destinationPosition);
+        }
+        return res;
+    }
+
     private boolean checkIfShortCastle(BoardState board, Vector position){
         Vector test = position.copy();
         for (int i =0; i < 2; ++i){
@@ -89,6 +99,8 @@ public class King extends WeakPiece {
 
     @Override
     public Piece copy(){
-        return new King(colour);
+        King kg = new King(colour);
+        kg.hasMoved = hasMoved;
+        return kg;
     }
 }
